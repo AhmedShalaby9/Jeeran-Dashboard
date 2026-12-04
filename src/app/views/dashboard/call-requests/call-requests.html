@@ -55,7 +55,9 @@
           </td>
           <td>
             <div class="unit">
-              <a [routerLink]="['/dashboard/properties', r.property_id]">{{ r.property_title || ('Unit #' + r.property_id) }}</a>
+              <span class="source-tag">{{ sourceLabel(r.source) }}</span>
+              <a *ngIf="subjectLink(r) as link; else plainSubject" [routerLink]="link">{{ subjectLabel(r) }}</a>
+              <ng-template #plainSubject><span>{{ subjectLabel(r) }}</span></ng-template>
               <small>{{ r.reference_code || '' }}<ng-container *ngIf="r.price"> · EGP {{ +r.price | number:'1.0-0' }}</ng-container></small>
             </div>
           </td>
