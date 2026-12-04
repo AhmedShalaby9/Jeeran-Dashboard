@@ -139,15 +139,18 @@ export class PropertyDetailComponent implements OnInit {
     });
   }
 
-  load(id: number): void {
-    this.isLoading = true;
+  // `silent` skips the full-page spinner — used right after a save, to confirm what's
+  // now actually in the database without flashing the page away from what the admin just saw.
+  load(id: number, opts: { silent?: boolean } = {}): void {
+    if (!opts.silent) this.isLoading = true;
     this.propertyService.getById(id).subscribe({
       next: (res) => {
-        this.property  = res.data;
-        this.isLoading = false;
+        this.property = res.data;
+        if (!opts.silent) this.isLoading = false;
         this.cdr.detectChanges();
       },
       error: () => {
+        if (opts.silent) return;
         this.isLoading = false;
         this.cdr.detectChanges();
         this.router.navigate(['/dashboard/properties']);
@@ -296,6 +299,8 @@ export class PropertyDetailComponent implements OnInit {
         this.successMessage = 'Property updated successfully!';
         this.cdr.detectChanges();
         setTimeout(() => { this.successMessage = ''; this.cdr.detectChanges(); }, 3000);
+        // confirm against the server, not just the PUT's own echo of what it received
+        this.load(res.data.id, { silent: true });
       },
       error: (err) => {
         this.isSubmitting = false;
