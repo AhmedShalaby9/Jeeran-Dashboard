@@ -32,6 +32,7 @@
       <button class="tab-btn" [class.active]="activeTab === 'ai-ads'"  (click)="setTab('ai-ads')">AI Ads</button>
       <button class="tab-btn" [class.active]="activeTab === 'banners'" (click)="setTab('banners')">Promo Banners</button>
       <button class="tab-btn" [class.active]="activeTab === 'guide-video'" (click)="setTab('guide-video')">AI Guide Video</button>
+      <button class="tab-btn" [class.active]="activeTab === 'home-popup'" (click)="setTab('home-popup')">Home Popup</button>
     </div>
 
     <!-- App & Versions tab -->
@@ -292,6 +293,29 @@
         <div *ngIf="form.ai_guide_video_url" style="margin-top: 1.25rem;">
           <p class="section-desc" style="margin-bottom: .5rem;">Preview:</p>
           <video [src]="form.ai_guide_video_url" controls style="width:100%; max-height:320px; border-radius:8px;"></video>
+        </div>
+      </div>
+    </div>
+
+    <!-- Home Popup tab -->
+    <div class="settings-card" *ngIf="activeTab === 'home-popup'">
+      <div class="settings-section">
+        <p class="section-title">Home Popup</p>
+        <p class="section-desc">
+          An announcement shown over the Home tab, once per app session, while it's on.
+          Accepts full HTML. Use heading and paragraph tags for formatting.
+        </p>
+
+        <label class="toggle-row" style="margin-bottom: 1.25rem;">
+          <input type="checkbox" [(ngModel)]="form.home_popup_visible" />
+          <span class="toggle-label">Show popup on the Home tab</span>
+        </label>
+
+        <hr class="section-divider" />
+
+        <div class="settings-field" style="margin-top: 1.25rem;">
+          <label class="field-label">Content</label>
+          <textarea [(ngModel)]="form.home_popup_html" rows="16" placeholder="<h2>Big news!</h2><p>...</p>" dir="ltr"></textarea>
         </div>
       </div>
     </div>

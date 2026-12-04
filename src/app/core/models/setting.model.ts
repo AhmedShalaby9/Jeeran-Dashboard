@@ -21,6 +21,8 @@ export interface AppSettings {
   ai_guide_video_url?: string;
   ai_guide_video_visible: boolean;
   network_inspector_enabled: boolean;
+  home_popup_html?: string;
+  home_popup_visible: boolean;
 }
 
 export interface SettingsResponse {

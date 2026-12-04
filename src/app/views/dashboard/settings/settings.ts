@@ -5,7 +5,7 @@ import { SettingService } from '../../../core/services/setting.service';
 import { AppSettings } from '../../../core/models/setting.model';
 import { MediaUploaderComponent } from '../../../shared/components/media-uploader/media-uploader';
 
-type Tab = 'app' | 'terms' | 'about' | 'privacy' | 'ai-ads' | 'banners' | 'guide-video';
+type Tab = 'app' | 'terms' | 'about' | 'privacy' | 'ai-ads' | 'banners' | 'guide-video' | 'home-popup';
 
 @Component({
   selector: 'app-settings',
@@ -44,6 +44,8 @@ export class SettingsComponent implements OnInit {
     ai_guide_video_url:     '',
     ai_guide_video_visible: false,
     network_inspector_enabled: false,
+    home_popup_html:    '',
+    home_popup_visible: false,
   };
 
   constructor(private settingService: SettingService, private cdr: ChangeDetectorRef) {}
