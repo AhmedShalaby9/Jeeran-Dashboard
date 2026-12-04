@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { EMPTY, Subject, Subscription, catchError, debounceTime, switchMap, tap } from 'rxjs';
 import { CallRequestService } from '../../../core/services/call-request.service';
-import { CallRequest, CallRequestCounts, CallRequestStatus } from '../../../core/models/call-request.model';
+import { CallRequest, CallRequestCounts, CallRequestSource, CallRequestStatus } from '../../../core/models/call-request.model';
 
 /** "Request a call" from the app on primary units. The team calls the buyer back, then marks it contacted / closed. */
 @Component({
@@ -169,5 +169,29 @@ export class CallRequestsComponent implements OnInit, OnDestroy {
   telHref(phone?: string | null): string | null {
     const p = (phone ?? '').replace(/[^\d+]/g, '');
     return p ? `tel:${p}` : null;
+  }
+
+  /** Label for the "Unit" column, whatever this request is actually about. */
+  subjectLabel(r: CallRequest): string {
+    switch (r.source) {
+      case 'compound':  return r.compound?.name_en || r.compound?.name_ar || r.property_title || `Compound #${r.compound_id}`;
+      case 'developer': return r.developer?.name_en || r.developer?.name_ar || r.property_title || `Developer #${r.developer_id}`;
+      case 'chat':      return r.property_title || 'General inquiry';
+      default:          return r.property_title || `Unit #${r.property_id}`;
+    }
+  }
+
+  /** Where "Unit" column links to — null for a chat request, which has no page to open. */
+  subjectLink(r: CallRequest): string[] | null {
+    switch (r.source) {
+      case 'compound':  return r.compound_id ? ['/dashboard/compounds', `${r.compound_id}`] : null;
+      case 'developer': return r.developer_id ? ['/dashboard/developers', `${r.developer_id}`] : null;
+      case 'chat':      return null;
+      default:          return r.property_id ? ['/dashboard/properties', `${r.property_id}`] : null;
+    }
+  }
+
+  sourceLabel(s: CallRequestSource): string {
+    return { property: 'Unit', compound: 'Compound', developer: 'Developer', chat: 'AI chat' }[s] ?? s;
   }
 }
