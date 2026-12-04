@@ -5,7 +5,8 @@ export type Finishing = 'fully_finished' | 'semi_finished' | 'core_shell' | 'fur
 export type PaymentOption = 'cash' | 'installments' | 'mortgage';
 export type Amenity =
   | 'sea_view' | 'pool_view' | 'private_garden' | 'roof'
-  | 'golf_view' | 'beach_access' | 'corner_unit' | 'parking' | 'lagoon_view';
+  | 'golf_view' | 'beach_access' | 'corner_unit' | 'parking' | 'lagoon_view'
+  | 'street_view' | 'wide_garden_view' | 'narrow_garden_view' | 'lake_view';
 
 export const FINISHINGS: { value: Finishing; label: string }[] = [
   { value: 'fully_finished', label: 'Fully finished' },
@@ -30,6 +31,10 @@ export const AMENITIES: { value: Amenity; label: string }[] = [
   { value: 'beach_access',   label: 'Beach access' },
   { value: 'corner_unit',    label: 'Corner unit' },
   { value: 'parking',        label: 'Parking' },
+  { value: 'street_view',        label: 'Street view' },
+  { value: 'wide_garden_view',   label: 'Wide garden view' },
+  { value: 'narrow_garden_view', label: 'Narrow garden view' },
+  { value: 'lake_view',          label: 'Lake view' },
 ];
 
 /** The shared attribute block (a compound's defaults / a unit's overrides). null = not set / inherit. */
