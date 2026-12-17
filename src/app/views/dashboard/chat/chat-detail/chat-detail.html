@@ -61,9 +61,108 @@
                 <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
               </svg>
             </div>
-            <div class="bubble bot-bubble">
-              <p class="bubble-content" [innerHTML]="renderContent(msg.content)"></p>
-              <span class="bubble-time">{{ msg.created_at | date:'shortTime' }}</span>
+            <div class="bot-col">
+              <div class="bubble bot-bubble">
+                <span class="bubble-sources" *ngIf="refs(msg) && sourcesLabel(refs(msg)!)">
+                  {{ sourcesLabel(refs(msg)!) }}
+                </span>
+                <p class="bubble-content" [innerHTML]="renderContent(msg.content)"></p>
+                <span class="bubble-time">{{ msg.created_at | date:'shortTime' }}</span>
+              </div>
+
+              <!-- Structured data the assistant read / acted on — same cards the app shows -->
+              <ng-container *ngIf="hasRefs(msg)">
+                <div class="ref-stack">
+
+                  <!-- Questions asked before searching -->
+                  <div class="ref-card" *ngFor="let q of refs(msg)!.questions">
+                    <p class="ref-q">{{ q.question }}</p>
+                    <div class="ref-chips">
+                      <span class="ref-chip" *ngFor="let o of q.options">{{ o }}</span>
+                    </div>
+                  </div>
+
+                  <!-- Listing draft started from chat -->
+                  <div class="ref-card" *ngIf="refs(msg)!.listing as l">
+                    <p class="ref-title">Listing draft</p>
+                    <p class="ref-sub" *ngIf="l.compound">{{ name(l.compound) }}</p>
+                    <p class="ref-sub ref-warn" *ngIf="l.unknown_compound">Compound not recognised</p>
+                    <table class="ref-table">
+                      <tr *ngFor="let e of objectEntries(l.draft)">
+                        <td>{{ e[0] }}</td><td>{{ e[1] }}</td>
+                      </tr>
+                    </table>
+                    <p class="ref-sub" *ngIf="l.missing?.length">Missing: {{ l.missing!.join(', ') }}</p>
+                    <p class="ref-sub ref-ok" *ngIf="l.complete">Complete</p>
+                  </div>
+
+                  <!-- Nothing matched -->
+                  <div class="ref-card" *ngIf="refs(msg)!.no_match as nm">
+                    <p class="ref-title">No match found</p>
+                    <p class="ref-sub" *ngIf="nm.text">"{{ nm.text }}"</p>
+                    <table class="ref-table">
+                      <tr *ngFor="let e of objectEntries(nm.filters)">
+                        <td>{{ e[0] }}</td><td>{{ e[1] }}</td>
+                      </tr>
+                    </table>
+                  </div>
+
+                  <!-- Actions the assistant took -->
+                  <div class="ref-actions" *ngIf="refs(msg)!.actions?.length">
+                    <span class="ref-action" [class.ref-action-undone]="!a.changed" *ngFor="let a of refs(msg)!.actions">
+                      {{ actionLabel(a) }}
+                    </span>
+                  </div>
+
+                  <!-- Payment plans quoted -->
+                  <div class="ref-plan" *ngFor="let p of refs(msg)!.plans">
+                    <a class="ref-plan-link" [routerLink]="['/dashboard/properties', p.property.id]">
+                      <img *ngIf="propertyImage(p.property)" [src]="propertyImage(p.property)" class="ref-plan-img" />
+                      <div class="ref-plan-info">
+                        <span class="ref-plan-title">{{ propertyTitle(p.property) }}</span>
+                        <span class="ref-plan-sub">{{ planSummary(p.plan) }}</span>
+                      </div>
+                    </a>
+                  </div>
+
+                  <!-- Properties the assistant read -->
+                  <div class="ref-properties" *ngIf="refs(msg)!.properties?.length">
+                    <a class="ref-property" *ngFor="let p of refs(msg)!.properties"
+                       [routerLink]="['/dashboard/properties', p.id]">
+                      <img *ngIf="propertyImage(p)" [src]="propertyImage(p)" class="ref-property-img" />
+                      <div class="ref-property-body">
+                        <span class="ref-property-price">{{ fmtPrice(p.price) || '—' }}</span>
+                        <span class="ref-property-title">{{ propertyTitle(p) }}</span>
+                        <span class="ref-property-sub" *ngIf="propertyCompoundName(p)">{{ propertyCompoundName(p) }}</span>
+                      </div>
+                    </a>
+                  </div>
+
+                  <!-- Compounds mentioned -->
+                  <div class="ref-chips" *ngIf="refs(msg)!.projects?.length">
+                    <a class="ref-chip ref-chip-compound" *ngFor="let c of refs(msg)!.projects"
+                       [routerLink]="['/dashboard/compounds', c.id]">
+                      <img *ngIf="c.main_image" [src]="c.main_image" class="ref-chip-img" />
+                      {{ name(c) }}<ng-container *ngIf="c.developer"> · {{ name(c.developer) }}</ng-container>
+                    </a>
+                  </div>
+
+                  <!-- News referenced -->
+                  <div class="ref-news" *ngIf="refs(msg)!.news?.length">
+                    <a class="ref-news-item" *ngFor="let n of refs(msg)!.news" [routerLink]="['/dashboard/news', n.id]">
+                      {{ n.title_en || n.title_ar }}
+                    </a>
+                  </div>
+
+                  <!-- Facts the answer reasoned from -->
+                  <table class="ref-table ref-facts" *ngIf="refs(msg)!.facts?.length">
+                    <tr *ngFor="let f of refs(msg)!.facts">
+                      <td>{{ f.label }}</td><td>{{ f.value }}</td>
+                    </tr>
+                  </table>
+
+                </div>
+              </ng-container>
             </div>
           </div>
 

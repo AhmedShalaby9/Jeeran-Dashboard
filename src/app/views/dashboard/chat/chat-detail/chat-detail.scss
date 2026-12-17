@@ -90,6 +90,16 @@ $user-bg:      $primary;
 
 .bot-row {
   align-self: flex-start;
+  align-items: flex-start;
+  max-width: 92%;
+}
+
+.bot-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
 }
 
 // ── Avatars ───────────────────────────────────────────────
@@ -136,6 +146,16 @@ $user-bg:      $primary;
   border-bottom-left-radius: 4px;
 }
 
+.bubble-sources {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: $accent;
+  margin-bottom: 0.4rem;
+}
+
 .bubble-content {
   font-size: 0.88rem;
   line-height: 1.6;
@@ -145,6 +165,9 @@ $user-bg:      $primary;
 
   strong { font-weight: 700; }
   em     { font-style: italic; }
+  a      { color: inherit; text-decoration: underline; }
+  ul     { margin: 0.35rem 0; padding-inline-start: 1.1rem; }
+  li     { margin-bottom: 0.15rem; }
 }
 
 .user-bubble .bubble-content { color: $white; }
@@ -159,6 +182,239 @@ $user-bg:      $primary;
 
 .user-bubble .bubble-time { color: rgba(255,255,255,0.8); }
 .bot-bubble  .bubble-time { color: $text-muted; }
+
+// ── Reference cards — what the assistant read/did, shown like the app ─────
+.ref-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 100%;
+}
+
+.ref-card {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+}
+
+.ref-title {
+  margin: 0 0 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $text-muted;
+}
+
+.ref-q {
+  margin: 0 0 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: $text-dark;
+}
+
+.ref-sub {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  color: $text-muted;
+}
+
+.ref-warn { color: #b45309; }
+.ref-ok   { color: #15803d; font-weight: 600; }
+
+.ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.3rem;
+
+  tr:not(:first-child) td { border-top: 1px solid $border; }
+
+  td {
+    padding: 0.3rem 0.1rem;
+    font-size: 0.8rem;
+    color: $text-dark;
+    vertical-align: top;
+
+    &:first-child {
+      color: $text-muted;
+      text-transform: capitalize;
+      padding-inline-end: 0.75rem;
+      white-space: nowrap;
+    }
+  }
+}
+
+.ref-facts {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: 14px;
+  padding: 0.6rem 0.9rem;
+}
+
+.ref-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ref-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid $border;
+  background: $white;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: $text-dark;
+  text-decoration: none;
+}
+
+.ref-chip-compound:hover { border-color: $primary; color: $primary; }
+
+.ref-chip-img {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ref-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ref-action {
+  padding: 0.35rem 0.7rem;
+  border-radius: 10px;
+  background: #fff7e6;
+  border: 1px solid #f2d9a0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #8a5a00;
+}
+
+.ref-action-undone {
+  background: $bg;
+  border-color: $border;
+  color: $text-muted;
+}
+
+.ref-plan {
+  max-width: 320px;
+}
+
+.ref-plan-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  border: 1px solid $border;
+  border-radius: 12px;
+  background: $white;
+  text-decoration: none;
+
+  &:hover { border-color: $primary; }
+}
+
+.ref-plan-img {
+  width: 48px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: $bg;
+}
+
+.ref-plan-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.ref-plan-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: $text-dark;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ref-plan-sub {
+  font-size: 0.74rem;
+  color: $text-muted;
+}
+
+.ref-properties {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.6rem;
+  max-width: 560px;
+}
+
+.ref-property {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid $border;
+  border-radius: 12px;
+  overflow: hidden;
+  background: $white;
+  text-decoration: none;
+
+  &:hover { border-color: $primary; }
+}
+
+.ref-property-img {
+  width: 100%;
+  height: 84px;
+  object-fit: cover;
+  background: $bg;
+}
+
+.ref-property-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.5rem 0.6rem;
+}
+
+.ref-property-price {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: $text-dark;
+}
+
+.ref-property-title, .ref-property-sub {
+  font-size: 0.72rem;
+  color: $text-muted;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ref-news {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ref-news-item {
+  padding: 0.5rem 0.7rem;
+  border: 1px solid $border;
+  border-radius: 10px;
+  background: $white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: $text-dark;
+  text-decoration: none;
+
+  &:hover { border-color: $primary; color: $primary; }
+}
 
 // ── Read-only Bar ─────────────────────────────────────────
 .readonly-bar {
