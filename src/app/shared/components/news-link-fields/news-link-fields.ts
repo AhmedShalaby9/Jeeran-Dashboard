@@ -20,15 +20,15 @@ import { Compound } from '../../../core/models/compound.model';
       <div class="form-row">
         <div class="form-group">
           <label>Compound (optional)</label>
-          <select [(ngModel)]="form.compound_id" name="compound_id">
-            <option [ngValue]="null">— none —</option>
+          <select [(ngModel)]="form.compound_id" name="compound_id" [disabled]="compoundsLoading">
+            <option [ngValue]="null">{{ compoundsLoading ? 'Loading…' : '— none —' }}</option>
             <option *ngFor="let p of compounds" [ngValue]="p.id">{{ p.name_en || p.name_ar }}</option>
           </select>
         </div>
         <div class="form-group">
           <label>Developer (optional)</label>
-          <select [(ngModel)]="form.developer_id" name="developer_id">
-            <option [ngValue]="null">— none —</option>
+          <select [(ngModel)]="form.developer_id" name="developer_id" [disabled]="developersLoading">
+            <option [ngValue]="null">{{ developersLoading ? 'Loading…' : '— none —' }}</option>
             <option *ngFor="let d of developers" [ngValue]="d.id">{{ d.name_en || d.name_ar }}</option>
           </select>
         </div>
@@ -54,6 +54,8 @@ export class NewsLinkFieldsComponent implements OnInit {
 
   compounds: Compound[] = [];
   developers: Developer[] = [];
+  compoundsLoading = true;
+  developersLoading = true;
 
   constructor(
     private compoundService: CompoundService,
@@ -63,12 +65,12 @@ export class NewsLinkFieldsComponent implements OnInit {
 
   ngOnInit(): void {
     this.compoundService.getAll(true).subscribe({
-      next: (res) => { this.compounds = res.data; this.cdr.detectChanges(); },
-      error: () => {},
+      next: (res) => { this.compounds = res.data; this.compoundsLoading = false; this.cdr.detectChanges(); },
+      error: () => { this.compoundsLoading = false; this.cdr.detectChanges(); },
     });
     this.developerService.getAll(true).subscribe({
-      next: (res) => { this.developers = res.data; this.cdr.detectChanges(); },
-      error: () => {},
+      next: (res) => { this.developers = res.data; this.developersLoading = false; this.cdr.detectChanges(); },
+      error: () => { this.developersLoading = false; this.cdr.detectChanges(); },
     });
   }
 }
