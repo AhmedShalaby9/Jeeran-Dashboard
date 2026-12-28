@@ -42,7 +42,9 @@ $border:       #e5e7eb;
 }
 
 .info-label { font-size: 0.78rem; font-weight: 600; color: $text-muted; text-transform: uppercase; letter-spacing: 0.04em; }
-.info-value  { font-size: 0.95rem; color: $text-dark; }
+.info-value  { font-size: 0.95rem; color: $text-dark;
+  a { color: $primary; text-decoration: none; font-weight: 600; &:hover { text-decoration: underline; } }
+}
 
 .badge {
   display: inline-block; padding: 0.2rem 0.65rem; border-radius: 20px;

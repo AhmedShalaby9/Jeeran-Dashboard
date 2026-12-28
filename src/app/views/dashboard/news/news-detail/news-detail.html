@@ -84,6 +84,26 @@
           </div>
         </div>
 
+        <div class="detail-divider" *ngIf="article.compound || article.developer"></div>
+
+        <div class="detail-section" *ngIf="article.compound || article.developer">
+          <h2 class="section-title">Related to</h2>
+          <div class="info-grid">
+            <div class="info-item" *ngIf="article.compound">
+              <span class="info-label">Compound</span>
+              <span class="info-value">
+                <a [routerLink]="['/dashboard/compounds', article.compound.id]">{{ linkedName(article.compound) }}</a>
+              </span>
+            </div>
+            <div class="info-item" *ngIf="article.developer">
+              <span class="info-label">Developer</span>
+              <span class="info-value">
+                <a [routerLink]="['/dashboard/developers', article.developer.id]">{{ linkedName(article.developer) }}</a>
+              </span>
+            </div>
+          </div>
+        </div>
+
         <div class="detail-divider"></div>
 
         <div class="detail-section">

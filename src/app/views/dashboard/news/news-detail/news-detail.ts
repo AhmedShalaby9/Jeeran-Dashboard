@@ -1,7 +1,7 @@
 import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 import { NewsService } from '../../../../core/services/news.service';
 import { TranslationService } from '../../../../core/services/translation.service';
 import { News, CreateNewsDto } from '../../../../core/models/news.model';
@@ -12,7 +12,7 @@ import { NewsLinkFieldsComponent } from '../../../../shared/components/news-link
 @Component({
   selector: 'app-news-detail',
   standalone: true,
-  imports: [CommonModule, FormsModule, MediaUploaderComponent, NewsLinkFieldsComponent],
+  imports: [CommonModule, FormsModule, RouterModule, MediaUploaderComponent, NewsLinkFieldsComponent],
   templateUrl: './news-detail.html',
   styleUrl: './news-detail.scss',
 })
@@ -123,6 +123,11 @@ export class NewsDetailComponent implements OnInit {
 
   isVideo(url: string): boolean {
     return /\.(mp4|webm|ogg|mov)$/i.test(url);
+  }
+
+  linkedName(entity: { name_en: string | null; name_ar: string | null } | null | undefined): string {
+    if (!entity) return '';
+    return entity.name_en || entity.name_ar || '';
   }
 
   enableEdit(): void {
